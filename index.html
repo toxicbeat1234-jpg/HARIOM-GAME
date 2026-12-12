@@ -44,7 +44,6 @@
     position: relative;
   }
 
-  /* ===== CORNER BUTTONS ===== */
   .corner-btns {
     position: absolute; top: 12px; right: 12px;
     display: flex; gap: 8px; z-index: 10;
@@ -61,7 +60,30 @@
   .icon-btn:hover { transform: scale(1.1); background: rgba(255,255,255,0.25); }
   .icon-btn:active { transform: scale(0.95); }
 
-  .header { text-align: center; margin-bottom: 14px; padding-right: 80px; }
+  .menu-wrap { position: relative; }
+  .dropdown {
+    position: absolute; top: 42px; right: 0;
+    background: rgba(20,20,40,0.98);
+    border: 1px solid var(--card-border);
+    border-radius: 12px; padding: 6px;
+    min-width: 170px; display: none;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+    z-index: 50;
+  }
+  body.light .dropdown { background: rgba(255,255,255,0.98); }
+  .dropdown.show { display: block; animation: fadeSlide 0.2s ease; }
+  @keyframes fadeSlide { from { opacity: 0; transform: translateY(-8px); } to { opacity: 1; transform: translateY(0); } }
+  .dropdown button {
+    width: 100%; text-align: left; padding: 10px 12px;
+    background: none; border: none; color: var(--text);
+    font-size: 13px; cursor: pointer; border-radius: 8px;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .dropdown button:hover { background: rgba(255,255,255,0.1); }
+  body.light .dropdown button:hover { background: rgba(0,0,0,0.05); }
+  .dropdown .divider { height: 1px; background: var(--card-border); margin: 4px 0; }
+
+  .header { text-align: center; margin-bottom: 14px; padding-right: 100px; }
   .header h1 { font-size: 18px; letter-spacing: 1px; }
   .header .sub { font-size: 11px; color: var(--muted); margin-top: 2px; }
 
@@ -72,16 +94,30 @@
     padding: 8px 12px; border-radius: 12px; margin-bottom: 12px;
   }
 
-  /* ===== TIMER RING ===== */
-  .timer-wrap {
-    display: flex; justify-content: center; margin: 10px 0;
-    position: relative;
+  /* ===== TABS ===== */
+  .tabs {
+    display: flex; gap: 6px; margin-bottom: 14px;
+    background: rgba(255,255,255,0.06);
+    padding: 5px; border-radius: 14px;
   }
+  .tab {
+    flex: 1; padding: 10px 8px; border: none; border-radius: 10px;
+    background: none; color: var(--muted); cursor: pointer;
+    font-size: 12px; font-weight: bold; transition: all 0.2s;
+    display: flex; flex-direction: column; align-items: center; gap: 2px;
+  }
+  .tab .tab-icon { font-size: 16px; }
+  .tab.active { background: rgba(255,211,105,0.2); color: var(--gold); }
+  body.light .tab.active { background: rgba(255,211,105,0.4); color: #1a1a2e; }
+  .tab-content { display: none; }
+  .tab-content.active { display: block; animation: fadeSlide 0.25s ease; }
+
+  /* ===== GAME TAB ===== */
+  .timer-wrap { display: flex; justify-content: center; margin: 10px 0; }
   .timer-ring {
     width: 110px; height: 110px; border-radius: 50%;
     display: flex; align-items: center; justify-content: center;
-    position: relative;
-    background: conic-gradient(var(--red) 0deg, rgba(255,255,255,0.1) 0deg);
+    background: conic-gradient(var(--gold) 360deg, rgba(255,255,255,0.1) 0deg);
     transition: background 0.3s;
   }
   .timer-inner {
@@ -91,12 +127,11 @@
     flex-direction: column;
   }
   body.light .timer-inner { background: rgba(255,255,255,0.9); }
-  .timer-num { font-size: 32px; font-weight: bold; color: var(--text); line-height: 1; }
+  .timer-num { font-size: 32px; font-weight: bold; line-height: 1; }
   .timer-label { font-size: 10px; color: var(--muted); margin-top: 2px; }
 
   .status { text-align: center; font-size: 12px; color: var(--muted); margin: 6px 0 12px; }
 
-  /* ===== COLOR BUTTONS ===== */
   .colors { display: flex; gap: 10px; justify-content: center; margin: 12px 0; }
   .color-btn {
     flex: 1; height: 70px; border: none; border-radius: 16px;
@@ -118,11 +153,7 @@
   .green { background: linear-gradient(145deg, #7bed9f, #2ed573); }
   .violet { background: linear-gradient(145deg, #c48bff, #a55eea); }
   .selected { outline: 3px solid #fff; outline-offset: 2px; box-shadow: 0 0 20px currentColor; }
-  .red.selected { color: #ff4757; }
-  .green.selected { color: #2ed573; }
-  .violet.selected { color: #a55eea; }
 
-  /* ===== BET SECTION ===== */
   .bet-section {
     background: rgba(255,255,255,0.06);
     border-radius: 16px; padding: 12px; margin: 12px 0;
@@ -148,7 +179,6 @@
   .quick button:active { transform: scale(0.92); }
   .quick button.active { background: var(--gold); color: #1a1a2e; }
 
-  /* ===== BALANCE ===== */
   .balance-card {
     display: flex; align-items: center; justify-content: space-between;
     background: linear-gradient(135deg, rgba(255,211,105,0.2), rgba(255,107,129,0.2));
@@ -161,7 +191,6 @@
 
   .result { font-size: 13px; margin: 10px 0; font-weight: bold; min-height: 20px; text-align: center; }
 
-  /* ===== HISTORY ===== */
   .history-title { font-size: 12px; color: var(--muted); margin-top: 12px; }
   .history { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
   .h-item {
@@ -176,7 +205,6 @@
   .h-green { background: linear-gradient(145deg, #7bed9f, #2ed573); }
   .h-violet { background: linear-gradient(145deg, #c48bff, #a55eea); }
 
-  /* ===== RESET BUTTON ===== */
   .reset-btn {
     width: 100%; margin-top: 14px; padding: 12px;
     border-radius: 14px; border: none;
@@ -185,10 +213,88 @@
     transition: transform 0.1s, box-shadow 0.2s;
     box-shadow: 0 4px 15px rgba(255,71,87,0.3);
   }
-  .reset-btn:hover { box-shadow: 0 6px 20px rgba(255,71,87,0.5); }
   .reset-btn:active { transform: scale(0.97); }
 
-  /* ===== FLASH OVERLAY ===== */
+  /* ===== WITHDRAW TAB ===== */
+  .section-title { font-size: 14px; font-weight: bold; margin-bottom: 10px; display: flex; align-items: center; gap: 6px; }
+  .form-group { margin-bottom: 12px; }
+  .form-group label { font-size: 12px; color: var(--muted); display: block; margin-bottom: 6px; }
+  .form-group input, .form-group select {
+    width: 100%; padding: 12px; border-radius: 12px;
+    border: 1px solid var(--card-border);
+    background: rgba(0,0,0,0.2); color: var(--text);
+    font-size: 14px;
+  }
+  body.light .form-group input, body.light .form-group select { background: rgba(255,255,255,0.6); }
+  .withdraw-btn {
+    width: 100%; padding: 14px; border-radius: 14px; border: none;
+    background: linear-gradient(135deg, #2ed573, #1eaa5c);
+    color: #fff; font-weight: bold; cursor: pointer; font-size: 14px;
+    box-shadow: 0 4px 15px rgba(46,213,115,0.3);
+    transition: transform 0.1s;
+  }
+  .withdraw-btn:active { transform: scale(0.97); }
+  .withdraw-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+  .info-box {
+    background: rgba(255,211,105,0.1);
+    border: 1px solid rgba(255,211,105,0.3);
+    border-radius: 12px; padding: 10px 12px; margin: 12px 0;
+    font-size: 11px; color: var(--muted); line-height: 1.5;
+  }
+  .withdraw-list { margin-top: 14px; }
+  .w-item {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 10px 12px; border-radius: 10px;
+    background: rgba(255,255,255,0.05); margin-bottom: 6px;
+    font-size: 12px;
+  }
+  .w-item .w-amount { font-weight: bold; color: var(--gold); }
+  .w-item .w-status {
+    font-size: 10px; padding: 3px 8px; border-radius: 10px;
+    font-weight: bold;
+  }
+  .w-status.pending { background: rgba(255,211,105,0.2); color: var(--gold); }
+  .w-status.approved { background: rgba(46,213,115,0.2); color: var(--green); }
+  .w-status.rejected { background: rgba(255,71,87,0.2); color: var(--red); }
+
+  /* ===== HISTORY TAB ===== */
+  .history-filters {
+    display: flex; gap: 6px; margin-bottom: 12px;
+  }
+  .filter-btn {
+    flex: 1; padding: 8px; border-radius: 10px;
+    border: 1px solid var(--card-border);
+    background: rgba(255,255,255,0.06); color: var(--muted);
+    cursor: pointer; font-size: 11px; font-weight: bold;
+  }
+  .filter-btn.active { background: var(--gold); color: #1a1a2e; border-color: var(--gold); }
+  .game-log {
+    max-height: 340px; overflow-y: auto;
+    padding-right: 4px;
+  }
+  .log-item {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 10px 12px; border-radius: 10px;
+    background: rgba(255,255,255,0.05); margin-bottom: 6px;
+    font-size: 12px; animation: fadeSlide 0.2s ease;
+  }
+  .log-item .log-left { display: flex; align-items: center; gap: 10px; }
+  .log-dot {
+    width: 26px; height: 26px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 10px; font-weight: bold; color: #fff; flex-shrink: 0;
+  }
+  .log-info { display: flex; flex-direction: column; gap: 2px; }
+  .log-info .log-period { font-size: 10px; color: var(--muted); }
+  .log-info .log-pick { font-weight: bold; }
+  .log-right { text-align: right; }
+  .log-right .log-amount { font-weight: bold; font-size: 13px; }
+  .log-right .log-amount.win { color: var(--green); }
+  .log-right .log-amount.lose { color: var(--red); }
+  .log-right .log-amount.skip { color: var(--muted); }
+  .log-right .log-time { font-size: 10px; color: var(--muted); }
+  .empty-msg { text-align: center; color: var(--muted); font-size: 12px; padding: 30px 0; }
+
   .flash {
     position: fixed; inset: 0; pointer-events: none;
     opacity: 0; transition: opacity 0.3s; z-index: 999;
@@ -196,7 +302,6 @@
   .flash.win { background: radial-gradient(circle, rgba(46,213,115,0.4), transparent 70%); opacity: 1; }
   .flash.lose { background: radial-gradient(circle, rgba(255,71,87,0.4), transparent 70%); opacity: 1; }
 
-  /* ===== TOAST ===== */
   .toast {
     position: fixed; bottom: 30px; left: 50%; transform: translateX(-50%) translateY(20px);
     background: rgba(20,20,40,0.95); color: #fff; padding: 10px 20px;
@@ -205,6 +310,81 @@
     border: 1px solid rgba(255,255,255,0.15);
   }
   .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+  /* ===== ADMIN MODAL ===== */
+  .modal-overlay {
+    position: fixed; inset: 0; background: rgba(0,0,0,0.7);
+    backdrop-filter: blur(4px);
+    display: none; align-items: center; justify-content: center;
+    z-index: 2000; padding: 20px;
+  }
+  .modal-overlay.show { display: flex; }
+  .admin-panel {
+    background: var(--card); backdrop-filter: blur(20px);
+    border: 1px solid var(--card-border);
+    border-radius: 20px; padding: 20px;
+    width: 100%; max-width: 360px;
+    max-height: 85vh; overflow-y: auto;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.6);
+    animation: modalIn 0.3s ease;
+    position: relative;
+  }
+  @keyframes modalIn { from { opacity: 0; transform: scale(0.9); } to { opacity: 1; transform: scale(1); } }
+  .admin-panel h2 { font-size: 16px; margin-bottom: 4px; display: flex; align-items: center; gap: 8px; }
+  .admin-panel .admin-sub { font-size: 11px; color: var(--muted); margin-bottom: 16px; }
+  .admin-section {
+    background: rgba(255,255,255,0.06);
+    border-radius: 12px; padding: 12px; margin-bottom: 12px;
+  }
+  .admin-section h3 { font-size: 12px; color: var(--muted); margin-bottom: 8px; text-transform: uppercase; letter-spacing: 1px; }
+  .admin-row { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; }
+  .admin-row label { font-size: 13px; }
+  .admin-row input[type="number"], .admin-row input[type="text"] {
+    width: 90px; padding: 6px 8px; border-radius: 8px;
+    border: 1px solid var(--card-border);
+    background: rgba(0,0,0,0.2); color: var(--text);
+    font-size: 13px; text-align: center;
+  }
+  body.light .admin-row input { background: rgba(255,255,255,0.6); }
+  .admin-row select {
+    padding: 6px 8px; border-radius: 8px;
+    border: 1px solid var(--card-border);
+    background: rgba(0,0,0,0.2); color: var(--text);
+    font-size: 13px;
+  }
+  .admin-btn {
+    width: 100%; padding: 10px; border-radius: 10px; border: none;
+    background: linear-gradient(135deg, #ffd369, #ffb347);
+    color: #1a1a2e; font-weight: bold; cursor: pointer;
+    font-size: 13px; margin-top: 6px;
+  }
+  .admin-btn.danger { background: linear-gradient(135deg, #ff4757, #c44569); color: #fff; }
+  .admin-btn.ghost { background: rgba(255,255,255,0.1); color: var(--text); }
+  .close-btn {
+    position: absolute; top: 16px; right: 16px;
+    width: 30px; height: 30px; border-radius: 50%;
+    background: rgba(255,255,255,0.1); border: none;
+    color: var(--text); cursor: pointer; font-size: 16px;
+  }
+  .admin-log {
+    font-size: 11px; color: var(--muted); max-height: 80px;
+    overflow-y: auto; background: rgba(0,0,0,0.2);
+    border-radius: 8px; padding: 8px; margin-top: 6px;
+    font-family: monospace;
+  }
+  .admin-log div { padding: 2px 0; border-bottom: 1px solid rgba(255,255,255,0.05); }
+  .toggle-switch {
+    position: relative; width: 44px; height: 24px;
+    background: rgba(255,255,255,0.2); border-radius: 12px;
+    cursor: pointer; transition: background 0.3s;
+  }
+  .toggle-switch.on { background: var(--green); }
+  .toggle-switch::after {
+    content: ''; position: absolute; top: 3px; left: 3px;
+    width: 18px; height: 18px; border-radius: 50%;
+    background: #fff; transition: transform 0.3s;
+  }
+  .toggle-switch.on::after { transform: translateX(20px); }
 </style>
 </head>
 <body>
@@ -212,10 +392,19 @@
 <div class="toast" id="toast"></div>
 
 <div class="container">
-  <!-- CORNER BUTTONS -->
   <div class="corner-btns">
-    <button class="icon-btn" onclick="toggleSound()" id="soundBtn" title="Sound">🔊</button>
-    <button class="icon-btn" onclick="toggleTheme()" id="themeBtn" title="Theme">🌙</button>
+    <button class="icon-btn" onclick="toggleSound()" id="soundBtn">🔊</button>
+    <button class="icon-btn" onclick="toggleTheme()" id="themeBtn">🌙</button>
+    <div class="menu-wrap">
+      <button class="icon-btn" onclick="toggleMenu(event)">⋮</button>
+      <div class="dropdown" id="dropdown">
+        <button onclick="openAdmin()">🛠️ Admin Panel</button>
+        <button onclick="exportData()">📥 Export Data</button>
+        <div class="divider"></div>
+        <button onclick="resetGame()">🔄 Reset Game</button>
+        <button onclick="closeMenu()">❌ Close Menu</button>
+      </div>
+    </div>
   </div>
 
   <div class="header">
@@ -223,59 +412,181 @@
     <div class="sub">PRO DEMO</div>
   </div>
 
-  <div class="topbar">
-    <span>Round: <b id="roundNo">1</b></span>
-    <span>Period: #<b id="period">0001</b></span>
+  <!-- TABS -->
+  <div class="tabs">
+    <button class="tab active" onclick="switchTab('game', this)">
+      <span class="tab-icon">🎮</span>Game
+    </button>
+    <button class="tab" onclick="switchTab('withdraw', this)">
+      <span class="tab-icon">💸</span>Withdraw
+    </button>
+    <button class="tab" onclick="switchTab('history', this)">
+      <span class="tab-icon">📜</span>History
+    </button>
   </div>
 
-  <!-- TIMER RING -->
-  <div class="timer-wrap">
-    <div class="timer-ring" id="timerRing">
-      <div class="timer-inner">
-        <div class="timer-num" id="timer">30</div>
-        <div class="timer-label">seconds</div>
+  <!-- ===== GAME TAB ===== -->
+  <div class="tab-content active" id="tab-game">
+    <div class="topbar">
+      <span>Round: <b id="roundNo">1</b></span>
+      <span>Period: #<b id="period">0001</b></span>
+    </div>
+
+    <div class="timer-wrap">
+      <div class="timer-ring" id="timerRing">
+        <div class="timer-inner">
+          <div class="timer-num" id="timer">30</div>
+          <div class="timer-label">seconds</div>
+        </div>
       </div>
     </div>
-  </div>
-  <div class="status" id="status">Choose your colour</div>
+    <div class="status" id="status">Choose your colour</div>
 
-  <!-- COLOR BUTTONS -->
-  <div class="colors">
-    <button class="color-btn red" onclick="pick('Red', this)">Red<br><small>1.9x</small></button>
-    <button class="color-btn green" onclick="pick('Green', this)">Green<br><small>1.9x</small></button>
-    <button class="color-btn violet" onclick="pick('Violet', this)">Violet<br><small>4.5x</small></button>
-  </div>
-
-  <!-- BET SECTION -->
-  <div class="bet-section">
-    <div class="bet-row">
-      <label>BET</label>
-      <input type="number" id="betInput" value="100" min="10" step="10">
+    <div class="colors">
+      <button class="color-btn red" onclick="pick('Red', this)">Red<br><small id="multRed">1.9x</small></button>
+      <button class="color-btn green" onclick="pick('Green', this)">Green<br><small id="multGreen">1.9x</small></button>
+      <button class="color-btn violet" onclick="pick('Violet', this)">Violet<br><small id="multViolet">4.5x</small></button>
     </div>
-    <div class="quick">
-      <button onclick="setBet(10, this)">10</button>
-      <button onclick="setBet(50, this)">50</button>
-      <button onclick="setBet(100, this)" class="active">100</button>
-      <button onclick="setBet(500, this)">500</button>
+
+    <div class="bet-section">
+      <div class="bet-row">
+        <label>BET</label>
+        <input type="number" id="betInput" value="100" min="10" step="10">
+      </div>
+      <div class="quick">
+        <button onclick="setBet(10, this)">10</button>
+        <button onclick="setBet(50, this)">50</button>
+        <button onclick="setBet(100, this)" class="active">100</button>
+        <button onclick="setBet(500, this)">500</button>
+      </div>
+    </div>
+
+    <div class="balance-card">
+      <div>
+        <div class="label">BALANCE</div>
+        <div class="val"><span id="balance">1000</span> pts</div>
+      </div>
+      <div class="icon">💎</div>
+    </div>
+
+    <div class="result" id="result"></div>
+
+    <div class="history-title">Last results:</div>
+    <div class="history" id="history"></div>
+
+    <button class="reset-btn" onclick="resetGame()">🔄 RESET GAME</button>
+  </div>
+
+  <!-- ===== WITHDRAW TAB ===== -->
+  <div class="tab-content" id="tab-withdraw">
+    <div class="balance-card">
+      <div>
+        <div class="label">AVAILABLE BALANCE</div>
+        <div class="val"><span id="withdrawBalance">1000</span> pts</div>
+      </div>
+      <div class="icon">💎</div>
+    </div>
+
+    <div class="form-group">
+      <label>Withdraw Amount (min 100 pts)</label>
+      <input type="number" id="withdrawAmount" placeholder="Enter amount" min="100">
+    </div>
+
+    <div class="form-group">
+      <label>Payment Method</label>
+      <select id="withdrawMethod">
+        <option value="UPI">UPI</option>
+        <option value="Bank">Bank Transfer</option>
+        <option value="Paytm">Paytm</option>
+      </select>
+    </div>
+
+    <div class="form-group">
+      <label>Account / UPI ID</label>
+      <input type="text" id="withdrawAccount" placeholder="yourname@upi">
+    </div>
+
+    <button class="withdraw-btn" id="withdrawBtn" onclick="submitWithdraw()">💸 Request Withdrawal</button>
+
+    <div class="info-box">
+      ⚠️ <b>Demo mode:</b> Yeh sirf simulate karta hai. Real money transfer nahi hota. Real money colour trading India mein illegal hai.
+    </div>
+
+    <div class="section-title" style="margin-top:16px;">📋 Withdrawal Requests</div>
+    <div class="withdraw-list" id="withdrawList">
+      <div class="empty-msg">Koi withdrawal request nahi hai</div>
     </div>
   </div>
 
-  <!-- BALANCE -->
-  <div class="balance-card">
-    <div>
-      <div class="label">BALANCE</div>
-      <div class="val"><span id="balance">1000</span> pts</div>
+  <!-- ===== HISTORY TAB ===== -->
+  <div class="tab-content" id="tab-history">
+    <div class="section-title">📜 Game History</div>
+    <div class="history-filters">
+      <button class="filter-btn active" onclick="filterHistory('all', this)">All</button>
+      <button class="filter-btn" onclick="filterHistory('win', this)">Wins</button>
+      <button class="filter-btn" onclick="filterHistory('lose', this)">Losses</button>
     </div>
-    <div class="icon">💎</div>
+    <div class="game-log" id="gameLog">
+      <div class="empty-msg">Abhi koi game nahi khela</div>
+    </div>
   </div>
+</div>
 
-  <div class="result" id="result"></div>
+<!-- ADMIN MODAL -->
+<div class="modal-overlay" id="adminModal" onclick="if(event.target===this)closeAdmin()">
+  <div class="admin-panel">
+    <button class="close-btn" onclick="closeAdmin()">✕</button>
+    <h2>🛠️ Admin Panel</h2>
+    <div class="admin-sub">Game settings control karo (Demo)</div>
 
-  <!-- HISTORY -->
-  <div class="history-title">Last results:</div>
-  <div class="history" id="history"></div>
+    <div class="admin-section">
+      <h3>⚙️ Game Settings</h3>
+      <div class="admin-row"><label>Round Duration (sec)</label><input type="number" id="adminDuration" value="30" min="5" max="120"></div>
+      <div class="admin-row"><label>Min Bet</label><input type="number" id="adminMinBet" value="10" min="1"></div>
+      <div class="admin-row"><label>Starting Balance</label><input type="number" id="adminStartBal" value="1000" min="0"></div>
+    </div>
 
-  <button class="reset-btn" onclick="resetGame()">🔄 RESET GAME</button>
+    <div class="admin-section">
+      <h3>💰 Multipliers</h3>
+      <div class="admin-row"><label>🔴 Red</label><input type="number" id="adminMultRed" value="1.9" step="0.1" min="1"></div>
+      <div class="admin-row"><label>🟢 Green</label><input type="number" id="adminMultGreen" value="1.9" step="0.1" min="1"></div>
+      <div class="admin-row"><label>🟣 Violet</label><input type="number" id="adminMultViolet" value="4.5" step="0.1" min="1"></div>
+    </div>
+
+    <div class="admin-section">
+      <h3>🎯 Result Control</h3>
+      <div class="admin-row">
+        <label>Force Result</label>
+        <select id="adminForceResult">
+          <option value="random">Random (Fair)</option>
+          <option value="Red">Always Red</option>
+          <option value="Green">Always Green</option>
+          <option value="Violet">Always Violet</option>
+        </select>
+      </div>
+      <div class="admin-row">
+        <label>House Edge</label>
+        <div class="toggle-switch" id="adminHouseEdge" onclick="toggleHouseEdge()"></div>
+      </div>
+    </div>
+
+    <div class="admin-section">
+      <h3>📊 Player Stats</h3>
+      <div class="admin-row"><label>Total Rounds</label><span id="adminTotalRounds">0</span></div>
+      <div class="admin-row"><label>Wins</label><span id="adminWins" style="color:var(--green)">0</span></div>
+      <div class="admin-row"><label>Losses</label><span id="adminLosses" style="color:var(--red)">0</span></div>
+      <div class="admin-row"><label>Net Profit</label><span id="adminNet" style="color:var(--gold)">0</span></div>
+    </div>
+
+    <div class="admin-section">
+      <h3>📝 Action Log</h3>
+      <div class="admin-log" id="adminLog"></div>
+    </div>
+
+    <button class="admin-btn" onclick="applyAdminSettings()">✅ Apply Settings</button>
+    <button class="admin-btn ghost" onclick="addBalance()">💎 +1000 Balance (Test)</button>
+    <button class="admin-btn danger" onclick="resetGame()">🔄 Full Reset</button>
+  </div>
 </div>
 
 <script>
@@ -289,11 +600,23 @@
   let timerInterval = null;
   let history = [];
   let soundOn = true;
+  let gameLog = [];        // full game history
+  let withdrawals = [];    // withdrawal requests
+  let currentFilter = 'all';
+
+  let adminSettings = {
+    duration: 30, minBet: 10, startBal: 1000,
+    multRed: 1.9, multGreen: 1.9, multViolet: 4.5,
+    forceResult: 'random', houseEdge: false
+  };
+  let stats = { totalRounds: 0, wins: 0, losses: 0, net: 0 };
+  let adminLog = [];
 
   const timerEl = document.getElementById('timer');
   const timerRing = document.getElementById('timerRing');
   const resultEl = document.getElementById('result');
   const balanceEl = document.getElementById('balance');
+  const withdrawBalanceEl = document.getElementById('withdrawBalance');
   const periodEl = document.getElementById('period');
   const statusEl = document.getElementById('status');
   const roundEl = document.getElementById('roundNo');
@@ -303,21 +626,30 @@
   const soundBtn = document.getElementById('soundBtn');
   const flashEl = document.getElementById('flash');
   const toastEl = document.getElementById('toast');
+  const dropdown = document.getElementById('dropdown');
+  const adminModal = document.getElementById('adminModal');
+
+  // ===== TABS =====
+  function switchTab(name, btn) {
+    document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+    document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById('tab-' + name).classList.add('active');
+    soundClick();
+    if (name === 'withdraw') renderWithdrawals();
+    if (name === 'history') renderGameLog();
+  }
 
   // ===== AUDIO =====
   let audioCtx = null;
-  function getCtx() {
-    if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-    return audioCtx;
-  }
+  function getCtx() { if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)(); return audioCtx; }
   function beep(freq, duration, type = 'sine', vol = 0.15) {
     if (!soundOn) return;
     try {
       const ctx = getCtx();
       const osc = ctx.createOscillator();
       const gain = ctx.createGain();
-      osc.type = type;
-      osc.frequency.value = freq;
+      osc.type = type; osc.frequency.value = freq;
       gain.gain.setValueAtTime(vol, ctx.currentTime);
       gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + duration);
       osc.connect(gain); gain.connect(ctx.destination);
@@ -325,12 +657,11 @@
     } catch(e) {}
   }
   function soundClick() { beep(600, 0.08, 'square', 0.1); }
-  function soundTick()  { beep(400, 0.05, 'sine', 0.05); }
-  function soundWin()   { beep(523,0.1); setTimeout(()=>beep(659,0.1),100); setTimeout(()=>beep(784,0.25),200); }
-  function soundLose()  { beep(300,0.15,'sawtooth'); setTimeout(()=>beep(200,0.3,'sawtooth'),150); }
-  function soundBet()   { beep(880, 0.08, 'triangle', 0.12); }
+  function soundTick() { beep(400, 0.05, 'sine', 0.05); }
+  function soundWin() { beep(523,0.1); setTimeout(()=>beep(659,0.1),100); setTimeout(()=>beep(784,0.25),200); }
+  function soundLose() { beep(300,0.15,'sawtooth'); setTimeout(()=>beep(200,0.3,'sawtooth'),150); }
+  function soundBet() { beep(880, 0.08, 'triangle', 0.12); }
 
-  // ===== TOAST =====
   let toastTimer = null;
   function showToast(msg) {
     toastEl.textContent = msg;
@@ -338,14 +669,201 @@
     clearTimeout(toastTimer);
     toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2000);
   }
-
-  // ===== FLASH =====
   function flash(type) {
     flashEl.className = 'flash ' + type;
     setTimeout(() => flashEl.className = 'flash', 400);
   }
 
-  // ===== THEME & SOUND TOGGLE =====
+  // ===== MENU =====
+  function toggleMenu(e) { e.stopPropagation(); dropdown.classList.toggle('show'); soundClick(); }
+  function closeMenu() { dropdown.classList.remove('show'); }
+  document.addEventListener('click', (e) => { if (!e.target.closest('.menu-wrap')) closeMenu(); });
+
+  // ===== ADMIN =====
+  function openAdmin() { closeMenu(); adminModal.classList.add('show'); loadAdminInputs(); renderAdminStats(); renderAdminLog(); soundClick(); }
+  function closeAdmin() { adminModal.classList.remove('show'); soundClick(); }
+  function loadAdminInputs() {
+    document.getElementById('adminDuration').value = adminSettings.duration;
+    document.getElementById('adminMinBet').value = adminSettings.minBet;
+    document.getElementById('adminStartBal').value = adminSettings.startBal;
+    document.getElementById('adminMultRed').value = adminSettings.multRed;
+    document.getElementById('adminMultGreen').value = adminSettings.multGreen;
+    document.getElementById('adminMultViolet').value = adminSettings.multViolet;
+    document.getElementById('adminForceResult').value = adminSettings.forceResult;
+    document.getElementById('adminHouseEdge').classList.toggle('on', adminSettings.houseEdge);
+  }
+  function applyAdminSettings() {
+    adminSettings.duration = parseInt(document.getElementById('adminDuration').value) || 30;
+    adminSettings.minBet = parseInt(document.getElementById('adminMinBet').value) || 10;
+    adminSettings.startBal = parseInt(document.getElementById('adminStartBal').value) || 1000;
+    adminSettings.multRed = parseFloat(document.getElementById('adminMultRed').value) || 1.9;
+    adminSettings.multGreen = parseFloat(document.getElementById('adminMultGreen').value) || 1.9;
+    adminSettings.multViolet = parseFloat(document.getElementById('adminMultViolet').value) || 4.5;
+    adminSettings.forceResult = document.getElementById('adminForceResult').value;
+    document.getElementById('multRed').textContent = adminSettings.multRed + 'x';
+    document.getElementById('multGreen').textContent = adminSettings.multGreen + 'x';
+    document.getElementById('multViolet').textContent = adminSettings.multViolet + 'x';
+    betInput.min = adminSettings.minBet;
+    addLog("Settings applied");
+    showToast("✅ Settings applied!");
+    soundClick();
+    saveAdminSettings();
+    if (roundActive) { clearInterval(timerInterval); startRound(); }
+  }
+  function addBalance() {
+    balance += 1000;
+    balanceEl.textContent = balance;
+    withdrawBalanceEl.textContent = balance;
+    addLog("+1000 balance added");
+    showToast("💎 +1000 added!");
+    saveState();
+    soundClick();
+  }
+  function toggleHouseEdge() {
+    adminSettings.houseEdge = !adminSettings.houseEdge;
+    document.getElementById('adminHouseEdge').classList.toggle('on', adminSettings.houseEdge);
+    addLog("House edge " + (adminSettings.houseEdge ? "ON" : "OFF"));
+    soundClick();
+  }
+  function addLog(msg) {
+    const time = new Date().toLocaleTimeString();
+    adminLog.unshift(`[${time}] ${msg}`);
+    if (adminLog.length > 20) adminLog.pop();
+    renderAdminLog();
+  }
+  function renderAdminLog() {
+    const el = document.getElementById('adminLog');
+    el.innerHTML = adminLog.map(l => `<div>${l}</div>`).join('');
+  }
+  function renderAdminStats() {
+    document.getElementById('adminTotalRounds').textContent = stats.totalRounds;
+    document.getElementById('adminWins').textContent = stats.wins;
+    document.getElementById('adminLosses').textContent = stats.losses;
+    const net = stats.net;
+    document.getElementById('adminNet').textContent = (net >= 0 ? '+' : '') + net;
+    document.getElementById('adminNet').style.color = net >= 0 ? 'var(--green)' : 'var(--red)';
+  }
+  function saveAdminSettings() { localStorage.setItem('cp_admin', JSON.stringify(adminSettings)); }
+  function loadAdminSettings() {
+    const raw = localStorage.getItem('cp_admin');
+    if (!raw) return;
+    try { adminSettings = { ...adminSettings, ...JSON.parse(raw) }; } catch(e) {}
+    document.getElementById('multRed').textContent = adminSettings.multRed + 'x';
+    document.getElementById('multGreen').textContent = adminSettings.multGreen + 'x';
+    document.getElementById('multViolet').textContent = adminSettings.multViolet + 'x';
+  }
+
+  // ===== WITHDRAW =====
+  function submitWithdraw() {
+    const amount = parseInt(document.getElementById('withdrawAmount').value) || 0;
+    const method = document.getElementById('withdrawMethod').value;
+    const account = document.getElementById('withdrawAccount').value.trim();
+
+    if (amount < 100) { showToast("❌ Minimum 100 pts"); soundLose(); return; }
+    if (amount > balance) { showToast("❌ Balance kam hai!"); soundLose(); return; }
+    if (!account) { showToast("❌ Account/UPI ID daalo"); soundLose(); return; }
+
+    balance -= amount;
+    const req = {
+      id: 'W' + Date.now(),
+      amount, method, account,
+      status: 'pending',
+      time: new Date().toLocaleString()
+    };
+    withdrawals.unshift(req);
+    balanceEl.textContent = balance;
+    withdrawBalanceEl.textContent = balance;
+    document.getElementById('withdrawAmount').value = '';
+    document.getElementById('withdrawAccount').value = '';
+    soundClick();
+    showToast("✅ Withdrawal requested: " + amount + " pts");
+    addLog(`Withdraw request: ${amount} pts (${method})`);
+
+    // Simulate admin processing (demo)
+    setTimeout(() => {
+      req.status = Math.random() > 0.2 ? 'approved' : 'rejected';
+      if (req.status === 'rejected') {
+        balance += amount;
+        balanceEl.textContent = balance;
+        withdrawBalanceEl.textContent = balance;
+        addLog(`Withdraw rejected: ${amount} pts refunded`);
+      } else {
+        addLog(`Withdraw approved: ${amount} pts`);
+      }
+      renderWithdrawals();
+      saveState();
+    }, 4000);
+
+    renderWithdrawals();
+    saveState();
+  }
+  function renderWithdrawals() {
+    const el = document.getElementById('withdrawList');
+    if (withdrawals.length === 0) {
+      el.innerHTML = '<div class="empty-msg">Koi withdrawal request nahi hai</div>';
+      return;
+    }
+    el.innerHTML = withdrawals.map(w => `
+      <div class="w-item">
+        <div>
+          <div class="w-amount">${w.amount} pts</div>
+          <div style="font-size:10px;color:var(--muted);">${w.method} · ${w.account}</div>
+          <div style="font-size:9px;color:var(--muted);">${w.time}</div>
+        </div>
+        <span class="w-status ${w.status}">${w.status.toUpperCase()}</span>
+      </div>
+    `).join('');
+  }
+
+  // ===== GAME HISTORY =====
+  function filterHistory(type, btn) {
+    currentFilter = type;
+    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    soundClick();
+    renderGameLog();
+  }
+  function renderGameLog() {
+    const el = document.getElementById('gameLog');
+    let list = gameLog;
+    if (currentFilter === 'win') list = gameLog.filter(g => g.outcome === 'win');
+    if (currentFilter === 'lose') list = gameLog.filter(g => g.outcome === 'lose');
+
+    if (list.length === 0) {
+      el.innerHTML = '<div class="empty-msg">Koi record nahi hai</div>';
+      return;
+    }
+    el.innerHTML = list.map(g => `
+      <div class="log-item">
+        <div class="log-left">
+          <div class="log-dot h-${g.result.toLowerCase()}">${g.result[0]}</div>
+          <div class="log-info">
+            <span class="log-pick">${g.pick || 'No pick'}</span>
+            <span class="log-period">#${g.period} · ${g.time}</span>
+          </div>
+        </div>
+        <div class="log-right">
+          <div class="log-amount ${g.outcome}">${g.outcome === 'win' ? '+' : g.outcome === 'lose' ? '-' : ''}${g.amount} pts</div>
+        </div>
+      </div>
+    `).join('');
+  }
+
+  // ===== EXPORT =====
+  function exportData() {
+    closeMenu();
+    const data = { balance, periodNo, roundNo, history, stats, adminSettings, gameLog, withdrawals, exported: new Date().toISOString() };
+    const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url; a.download = 'colour-prediction-data.json';
+    a.click();
+    URL.revokeObjectURL(url);
+    showToast("📥 Data exported!");
+    soundClick();
+  }
+
+  // ===== THEME & SOUND =====
   function toggleTheme() {
     document.body.classList.toggle('light');
     const light = document.body.classList.contains('light');
@@ -356,10 +874,7 @@
   }
   function loadTheme() {
     const t = localStorage.getItem('cp_theme');
-    if (t === 'light') {
-      document.body.classList.add('light');
-      themeBtn.textContent = '☀️';
-    }
+    if (t === 'light') { document.body.classList.add('light'); themeBtn.textContent = '☀️'; }
   }
   function toggleSound() {
     soundOn = !soundOn;
@@ -376,7 +891,7 @@
   // ===== SAVE / LOAD =====
   function saveState() {
     localStorage.setItem('cp_state', JSON.stringify({
-      balance, periodNo, roundNo, history
+      balance, periodNo, roundNo, history, stats, gameLog, withdrawals
     }));
   }
   function loadState() {
@@ -388,7 +903,10 @@
       periodNo = s.periodNo ?? 1;
       roundNo = s.roundNo ?? 1;
       history = s.history ?? [];
-      if (balance < 10) balance = 1000;
+      stats = s.stats ?? { totalRounds: 0, wins: 0, losses: 0, net: 0 };
+      gameLog = s.gameLog ?? [];
+      withdrawals = s.withdrawals ?? [];
+      if (balance < 10) balance = adminSettings.startBal;
     } catch(e) {}
   }
 
@@ -399,11 +917,10 @@
     if (btn) btn.classList.add('active');
     soundClick();
   }
-
   function pick(color, btn) {
     if (!roundActive) return;
     const bet = parseInt(betInput.value) || 0;
-    if (bet < 10) { resultEl.textContent = "❌ Minimum bet 10 pts"; soundLose(); return; }
+    if (bet < adminSettings.minBet) { resultEl.textContent = "❌ Minimum bet " + adminSettings.minBet + " pts"; soundLose(); return; }
     if (bet > balance) { resultEl.textContent = "❌ Balance kam hai!"; soundLose(); return; }
     selected = color;
     document.querySelectorAll('.color-btn').forEach(b => b.classList.remove('selected'));
@@ -411,83 +928,99 @@
     resultEl.textContent = "✅ " + color + " pe " + bet + " pts laga diye";
     soundBet();
   }
-
   function updateTimerRing() {
-    const pct = timeLeft / 30;
+    const pct = timeLeft / adminSettings.duration;
     const deg = pct * 360;
     const color = timeLeft <= 5 ? '#ff4757' : '#ffd369';
     timerRing.style.background = `conic-gradient(${color} ${deg}deg, rgba(255,255,255,0.1) ${deg}deg)`;
   }
-
   function startRound() {
     roundActive = true;
     selected = null;
-    timeLeft = 30;
+    timeLeft = adminSettings.duration;
     resultEl.textContent = "";
     statusEl.textContent = "Choose your colour";
     periodEl.textContent = String(periodNo).padStart(4, '0');
     roundEl.textContent = roundNo;
-    document.querySelectorAll('.color-btn').forEach(b => {
-      b.classList.remove('selected');
-      b.disabled = false;
-    });
+    document.querySelectorAll('.color-btn').forEach(b => { b.classList.remove('selected'); b.disabled = false; });
     timerEl.textContent = timeLeft;
     updateTimerRing();
-
     clearInterval(timerInterval);
     timerInterval = setInterval(() => {
       timeLeft--;
       timerEl.textContent = timeLeft;
       updateTimerRing();
       if (timeLeft <= 5 && timeLeft > 0) soundTick();
-      if (timeLeft <= 0) {
-        clearInterval(timerInterval);
-        declareResult();
-      }
+      if (timeLeft <= 0) { clearInterval(timerInterval); declareResult(); }
     }, 1000);
   }
-
+  function pickResultColor() {
+    if (adminSettings.forceResult !== 'random') return adminSettings.forceResult;
+    const colors = ['Red', 'Green', 'Violet'];
+    let result = colors[Math.floor(Math.random() * colors.length)];
+    if (adminSettings.houseEdge && selected) {
+      if (Math.random() < 0.7) {
+        const others = colors.filter(c => c !== selected);
+        result = others[Math.floor(Math.random() * others.length)];
+      }
+    }
+    return result;
+  }
   function declareResult() {
     roundActive = false;
     document.querySelectorAll('.color-btn').forEach(b => b.disabled = true);
-
-    const colors = ['Red', 'Green', 'Violet'];
-    const result = colors[Math.floor(Math.random() * colors.length)];
+    const result = pickResultColor();
     const bet = parseInt(betInput.value) || 0;
-
     history.unshift(result);
     if (history.length > 12) history.pop();
     renderHistory();
+    stats.totalRounds++;
+
+    let logEntry = {
+      period: String(periodNo).padStart(4, '0'),
+      pick: selected,
+      result,
+      amount: 0,
+      outcome: 'skip',
+      time: new Date().toLocaleTimeString()
+    };
 
     if (!selected) {
       statusEl.textContent = "Result: " + result;
       resultEl.textContent = "Aapne kuch nahi choose kiya.";
       showToast("Result: " + result);
     } else if (selected === result) {
-      const mult = result === 'Violet' ? 4.5 : 1.9;
+      const mult = result === 'Red' ? adminSettings.multRed : result === 'Green' ? adminSettings.multGreen : adminSettings.multViolet;
       const win = Math.floor(bet * mult);
       balance += win;
+      stats.wins++; stats.net += win;
       statusEl.textContent = "Result: " + result;
       resultEl.textContent = "🎉 Jeete! +" + win + " pts";
-      soundWin();
-      flash('win');
+      soundWin(); flash('win');
       showToast("🎉 +" + win + " pts jeete!");
+      addLog(`Win: ${selected} +${win}`);
+      logEntry.amount = win; logEntry.outcome = 'win';
     } else {
       balance -= bet;
+      stats.losses++; stats.net -= bet;
       statusEl.textContent = "Result: " + result;
       resultEl.textContent = "😢 Haare. -" + bet + " pts";
-      soundLose();
-      flash('lose');
+      soundLose(); flash('lose');
       showToast("😢 -" + bet + " pts");
+      addLog(`Loss: ${selected} -${bet}`);
+      logEntry.amount = bet; logEntry.outcome = 'lose';
     }
 
-    balanceEl.textContent = balance;
-    periodNo++;
-    roundNo++;
-    saveState();
+    gameLog.unshift(logEntry);
+    if (gameLog.length > 100) gameLog.pop();
 
+    balanceEl.textContent = balance;
+    withdrawBalanceEl.textContent = balance;
+    periodNo++; roundNo++;
+    saveState();
+    renderAdminStats();
     setTimeout(() => {
-      if (balance < 10) {
+      if (balance < adminSettings.minBet) {
         resultEl.textContent = "💀 Game Over! Reset karo.";
         showToast("💀 Game Over!");
         return;
@@ -495,7 +1028,6 @@
       startRound();
     }, 3000);
   }
-
   function renderHistory() {
     historyEl.innerHTML = '';
     history.forEach(c => {
@@ -505,27 +1037,28 @@
       historyEl.appendChild(d);
     });
   }
-
   function resetGame() {
     clearInterval(timerInterval);
-    balance = 1000;
-    periodNo = 1;
-    roundNo = 1;
-    history = [];
+    balance = adminSettings.startBal;
+    periodNo = 1; roundNo = 1; history = [];
+    stats = { totalRounds: 0, wins: 0, losses: 0, net: 0 };
+    gameLog = []; withdrawals = [];
     balanceEl.textContent = balance;
-    renderHistory();
+    withdrawBalanceEl.textContent = balance;
+    renderHistory(); renderGameLog(); renderWithdrawals();
     resultEl.textContent = "";
-    saveState();
+    saveState(); renderAdminStats();
+    addLog("Full reset");
     soundClick();
     showToast("🔄 Game reset!");
+    closeAdmin();
     startRound();
   }
 
   // ===== INIT =====
-  loadTheme();
-  loadSound();
-  loadState();
+  loadTheme(); loadSound(); loadAdminSettings(); loadState();
   balanceEl.textContent = balance;
+  withdrawBalanceEl.textContent = balance;
   renderHistory();
   startRound();
 </script>
