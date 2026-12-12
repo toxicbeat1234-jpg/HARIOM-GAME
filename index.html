@@ -2,82 +2,72 @@
 <html><head><meta name="viewport" content="width=device-width, initial-scale=1">
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',Arial}
-body{background:linear-gradient(180deg,#1a0033,#000);color:#fff;min-height:100vh;padding-bottom:20px}
+body{background:linear-gradient(180deg,#1a0033,#000);color:#fff;padding-bottom:80px}
 .top{background:linear-gradient(90deg,#FFD700,#FF8C00);color:#000;padding:15px;border-radius:0 0 20px 20px;text-align:center}
-.top h1{font-size:22px}
-.top p{font-size:13px;font-weight:bold}
 .card{background:#1e1e2e;margin:12px;border-radius:18px;padding:15px;border:1px solid #333}
 .money{font-size:32px;color:#FFD700;font-weight:900;text-align:center}
-.sub{display:flex;justify-content:space-between;font-size:13px;color:#aaa;margin-top:5px}
-.progress{height:12px;background:#333;border-radius:20px;overflow:hidden;margin-top:10px}
-.bar{height:100%;background:linear-gradient(90deg,#FFD700,#00ff88);width:5%}
-.coin-wrap{text-align:center;margin:15px}
-.coin{font-size:130px;filter:drop-shadow(0 0 20px gold);cursor:pointer;transition:0.1s;display:inline-block}
+.coin{font-size:120px;filter:drop-shadow(0 0 20px gold);cursor:pointer;display:inline-block}
 .coin:active{transform:scale(0.9)}
-.tap-btn{background:linear-gradient(90deg,#FFD700,#FF8C00);color:#000;border:none;padding:14px;width:90%;border-radius:30px;font-weight:900;font-size:17px;margin:10px 5%}
+button{padding:12px;border:none;border-radius:12px;font-weight:900;cursor:pointer}
+.btn-gold{background:linear-gradient(90deg,#FFD700,#FF8C00);color:#000;width:100%;margin:5px 0}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:0 12px}
 .item{background:#25253a;border-radius:15px;padding:12px;text-align:center;border:1px solid #444}
-.item b{font-size:14px}.item small{color:#FFD700}
-.item button{background:#00ff88;border:none;padding:8px 10px;border-radius:10px;font-weight:bold;margin-top:8px;width:100%}
-.vip{background:linear-gradient(90deg,#7b00ff,#ff00aa);padding:12px;border-radius:15px;margin:12px;text-align:center}
-.vip button{background:#fff;border:none;padding:10px 20px;border-radius:20px;font-weight:900}
+.item button{background:#00ff88;width:100%;margin-top:8px}
+.player{ display:flex;justify-content:space-between;background:#25253a;padding:10px;border-radius:12px;margin:5px 0;border:1px solid #444}
+.player.active{border:2px solid #FFD700}
+input{width:100%;padding:12px;border-radius:12px;border:none;margin:5px 0}
 .nav{position:fixed;bottom:0;left:0;right:0;background:#111;display:flex;justify-content:space-around;padding:12px;border-top:1px solid #333}
-.nav span{font-size:12px;text-align:center}
 </style></head>
 <body>
-<div class="top"><h1>👑 RAJPOOT TYCOON 👑</h1><p>HARIOM RAJPOOT • KANNAUJ, UP</p></div>
+<div class="top"><h1>👑 RAJPOOT TYCOON - MULTI 👑</h1><p id="curPlayer">Player: HARIOM RAJPOOT</p></div>
 
-<div class="card">
-<div style="text-align:center;color:#aaa;font-size:12px">TOTAL INCOME</div>
-<div class="money">₹ <span id="money">0</span></div>
-<div class="sub"><span>Per Tap: ₹<span id="perTap">10</span></span><span>Per Sec: ₹<span id="perSec">0</span></span></div>
-<div class="sub"><span>Rank: <b style="color:#FFD700" id="rank">GAREEB</b></span><span>VIP: <b id="vip">VIP 0</b></span></div>
-<div class="progress"><div class="bar" id="bar"></div></div>
-<div style="text-align:center;font-size:12px;margin-top:5px">Next Rank tak: <span id="next">₹10,000</span></div>
-</div>
+<div class="card"><b>👥 PLAYER SELECT KARO</b><div id="players"></div>
+<input id="newName" placeholder="Naya player ka naam likho - jaise Govind">
+<button class="btn-gold" style="background:#00ff88" onclick="addPlayer()">+ NAYA PLAYER JODO</button>
+<input id="refCode" placeholder="Dost ka Refer Code daalo (TEAM INCOME ke liye)">
+<button class="btn-gold" onclick="joinTeam()">🤝 TEAM ME JUDO - 10% EXTRA</button>
+<p style="font-size:12px;color:#aaa;text-align:center">Tera Refer Code: <b style="color:#FFD700" id="myCode">RAJPOOT007</b></p></div>
 
-<div class="coin-wrap"><div class="coin" onclick="tap()">🪙</div><p style="color:#FFD700;font-weight:bold">COIN PE TAP KARO • +₹<span id="tap2">10</span></p></div>
+<div class="card"><div style="text-align:center;color:#aaa;font-size:12px">TOTAL INCOME</div><div class="money">₹ <span id="money">0</span></div>
+<div style="display:flex;justify-content:space-between;font-size:13px"><span>Per Tap: ₹<span id="perTap">10</span></span><span>Rank: <b id="rank" style="color:#FFD700">GAREEB</b></span><span>VIP: <b id="vip">0</b></span></div></div>
 
-<button class="tap-btn" onclick="daily()">🎁 DAILY BONUS - ₹5,000 LELO</button>
-<button class="tap-btn" style="background:linear-gradient(90deg,#00ff88,#00ccff)" onclick="spin()">🎡 SPIN WHEEL - FREE SPIN</button>
+<div style="text-align:center"><div class="coin" onclick="tap()">🪙</div><p style="color:#FFD700;font-weight:bold">TAP KARO - Paisa Kamao</p></div>
 
-<div class="card"><b>🏪 BUSINESS KHARIDO - AUTO INCOME</b></div>
+<div style="padding:0 12px"><button class="btn-gold" onclick="daily()">🎁 DAILY BONUS ₹5,000</button>
+<button class="btn-gold" style="background:linear-gradient(90deg,#00ff88,#00ccff)" onclick="spin()">🎡 SPIN - FREE</button></div>
+
+<div class="card"><b>🏆 LEADERBOARD - SABSE AMEER KAUN?</b><div id="board"></div></div>
+
+<div class="card"><b>🏪 BUSINESS</b></div>
 <div class="grid">
-<div class="item">🏍️<br><b>Splendor Bike</b><br><small>₹10,000</small><br><small>+₹50 / Tap</small><button onclick="buy('bike',10000,50,0)">KHARIDO</button></div>
-<div class="item">🏪<br><b>Kirana Dukaan</b><br><small>₹50,000</small><br><small>+₹100 / Sec</small><button onclick="buy('shop',50000,0,100)">KHARIDO</button></div>
-<div class="item">📱<br><b>Mobile Shop</b><br><small>₹1,50,000</small><br><small>+₹400 / Sec</small><button onclick="buy('mobile',150000,0,400)">KHARIDO</button></div>
-<div class="item">🌾<br><b>Zameen - 10 Bigha</b><br><small>₹3,00,000</small><br><small>+₹1000 / Sec</small><button onclick="buy('land',300000,0,1000)">KHARIDO</button></div>
-<div class="item">🏠<br><b>Badi Kothi</b><br><small>₹10,00,000</small><br><small>+₹5000 / Sec</small><button onclick="buy('kothi',1000000,0,5000)">KHARIDO</button></div>
-<div class="item">🏢<br><b>Showroom</b><br><small>₹50,00,000</small><br><small>+₹25000 / Sec</small><button onclick="buy('show',5000000,0,25000)">KHARIDO</button></div>
+<div class="item">🏍️<br><b>Bike</b><br>₹10,000<br><button onclick="buy(10000,50,0)">KHARIDO</button></div>
+<div class="item">🏪<br><b>Dukaan</b><br>₹50,000<br><button onclick="buy(50000,0,100)">KHARIDO</button></div>
+<div class="item">📱<br><b>Mobile Shop</b><br>₹1,50,000<br><button onclick="buy(150000,0,400)">KHARIDO</button></div>
+<div class="item">🌾<br><b>Zameen</b><br>₹3,00,000<br><button onclick="buy(300000,0,1000)">KHARIDO</button></div>
 </div>
-
-<div class="vip"><b>👑 VIP UPGRADE</b><p style="font-size:12px;margin:5px">VIP badhane se double paisa milega</p><button onclick="vipUp()">VIP BADHAO - ₹25,000</button></div>
-<div class="card" id="msg" style="text-align:center;color:#00ff88">Welcome Bhai! Tap karke ameer bano 💰</div>
-<div style="height:60px"></div>
-<div class="nav"><span>🏠<br>Home</span><span>🏪<br>Business</span><span>👑<br>VIP</span><span>🎡<br>Spin</span><span>👤<br>Profile</span></div>
+<div class="card" id="msg" style="text-align:center;color:#00ff88">Welcome! Apna player select karo 💰</div>
+<div class="nav"><span>🏠<br>Home</span><span>👥<br>Players</span><span>🏆<br>Rank</span><span>👤<br>Profile</span></div>
 
 <script>
-let money=0,perTap=10,perSec=0,vip=0,mult=1;
-function tap(){money+=perTap*mult; update();}
-function update(){
-document.getElementById('money').innerText=money.toLocaleString('en-IN');
-document.getElementById('perTap').innerText=(perTap*mult).toLocaleString('en-IN');
-document.getElementById('tap2').innerText=(perTap*mult).toLocaleString('en-IN');
-document.getElementById('perSec').innerText=(perSec*mult).toLocaleString('en-IN');
-document.getElementById('vip').innerText="VIP "+vip;
-let r="GAREEB",n="₹10,000",p=5;
-if(money>=10000){r="LAKHPATI";n="₹1,00,000";p=20}
-if(money>=100000){r="CROREPATI";n="₹10,00,000";p=45}
-if(money>=1000000){r="ARABPATI 👑";n="₹1 Cr";p=75}
-if(money>=10000000){r="RAJPOOT KING 👑";n="MAX";p=100}
-document.getElementById('rank').innerText=r;
-document.getElementById('next').innerText=n;
-document.getElementById('bar').style.width=p+"%";
+let users=JSON.parse(localStorage.getItem('rt_users')||'[{"name":"HARIOM RAJPOOT","money":0,"perTap":10,"perSec":0,"vip":0}]');
+let cur=0;
+let money=0,perTap=10,perSec=0,vip=0;
+function save(){users[cur].money=money;users[cur].perTap=perTap;users[cur].perSec=perSec;users[cur].vip=vip;localStorage.setItem('rt_users',JSON.stringify(users));render();}
+function load(){let u=users[cur];money=u.money;perTap=u.perTap;perSec=u.perSec;vip=u.vip;update();render();}
+function render(){
+let h="";users.forEach((u,i)=>{h+=`<div class="player ${i==cur?'active':''}" onclick="switchP(${i})"><span>${i==0?'👑 ':''}${u.name}</span><b>₹${u.money.toLocaleString('en-IN')}</b></div>`});document.getElementById('players').innerHTML=h;
+let s=[...users].sort((a,b)=>b.money-a.money);let b="";s.forEach((u,i)=>{b+=`<div class="player"><span>${i==0?'🥇':i==1?'🥈':i==2?'🥉':'👤'} ${u.name}</span><b>₹${u.money.toLocaleString('en-IN')}</b></div>`});document.getElementById('board').innerHTML=b;
+document.getElementById('curPlayer').innerText="Player: "+users[cur].name;
+document.getElementById('myCode').innerText=users[cur].name.replace(/\s/g,'').toUpperCase().slice(0,6)+"007";
 }
-function buy(n,price,pt,ps){if(money>=price){money-=price;perTap+=pt;perSec+=ps;document.getElementById('msg').innerText="Badhai! "+n+" kharid liya 🎉";}else{alert("Paisa kam hai bhai! Pehle tap karke kamao");}update();}
-function daily(){money+=5000;document.getElementById('msg').innerText="Daily Bonus mil gaya ₹5,000 🎁";update();}
-function spin(){let w=Math.floor(Math.random()*10000)+500;money+=w;document.getElementById('msg').innerText="Spin me jeete ₹"+w.toLocaleString('en-IN')+" 🎉";update();}
-function vipUp(){if(money>=25000){money-=25000;vip++;mult=1+vip*0.5;document.getElementById('msg').innerText="VIP "+vip+" ban gaye! Ab "+mult+"x paisa milega 👑";}else{alert("VIP ke liye ₹25,000 chahiye");}update();}
-setInterval(()=>{if(perSec>0){money+=perSec*mult;update();}},1000);
-update();
+function switchP(i){save();cur=i;load();}
+function addPlayer(){let n=document.getElementById('newName').value.trim();if(!n)return alert("Naam to likh bhai!");users.push({name:n.toUpperCase(),money:0,perTap:10,perSec:0,vip:0});save();load();document.getElementById('msg').innerText=n+" jud gaya! Ab wo bhi khelega 🎉";}
+function joinTeam(){let c=document.getElementById('refCode').value;if(!c)return alert("Code daal bhai!");money+=1000;document.getElementById('msg').innerText="Team me jud gaye! Team Bonus ₹1000 mila 🤝";update();save();}
+function tap(){money+=perTap;update();save();}
+function update(){document.getElementById('money').innerText=money.toLocaleString('en-IN');document.getElementById('perTap').innerText=perTap;let r="GAREEB";if(money>10000)r="LAKHPATI";if(money>100000)r="CROREPATI";if(money>1000000)r="ARABPATI 👑";document.getElementById('rank').innerText=r;document.getElementById('vip').innerText=vip;}
+function buy(p,pt,ps){if(money>=p){money-=p;perTap+=pt;perSec+=ps;document.getElementById('msg').innerText="Kharid liya! 🎉";}else alert("Paisa kam hai!");update();save();}
+function daily(){money+=5000;document.getElementById('msg').innerText="Daily Bonus ₹5,000 mila 🎁";update();save();}
+function spin(){let w=Math.floor(Math.random()*10000)+500;money+=w;document.getElementById('msg').innerText="Spin me ₹"+w.toLocaleString('en-IN')+" jeete 🎉";update();save();}
+setInterval(()=>{if(perSec>0){money+=perSec;update();save();}},1000);
+load();
 </script></body></html>
