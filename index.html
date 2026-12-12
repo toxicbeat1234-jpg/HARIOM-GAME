@@ -3,101 +3,283 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Colour Prediction Game (Demo)</title>
+<title>Colour Prediction Pro</title>
 <style>
-  * { margin: 0; padding: 0; box-sizing: border-box; font-family: Arial, sans-serif; }
+  :root {
+    --bg1: #0f0c29; --bg2: #302b63; --bg3: #24243e;
+    --card: rgba(255,255,255,0.08); --card-border: rgba(255,255,255,0.15);
+    --text: #fff; --muted: rgba(255,255,255,0.6);
+    --red: #ff4757; --green: #2ed573; --violet: #a55eea;
+    --gold: #ffd369;
+  }
+  body.light {
+    --bg1: #e0e7ff; --bg2: #c7d2fe; --bg3: #a5b4fc;
+    --card: rgba(255,255,255,0.7); --card-border: rgba(0,0,0,0.1);
+    --text: #1a1a2e; --muted: rgba(0,0,0,0.5);
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Arial, sans-serif; }
   body {
-    background: #1a1a2e; color: #fff;
+    background: linear-gradient(135deg, var(--bg1), var(--bg2), var(--bg3));
+    background-size: 400% 400%;
+    animation: gradientMove 12s ease infinite;
+    color: var(--text);
     display: flex; justify-content: center; align-items: flex-start;
     min-height: 100vh; padding: 20px;
+    transition: color 0.3s;
   }
+  @keyframes gradientMove {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+  }
+
   .container {
-    background: #16213e; padding: 20px; border-radius: 16px;
-    width: 100%; max-width: 360px; text-align: center;
-    box-shadow: 0 0 20px rgba(0,0,0,0.5);
+    background: var(--card);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid var(--card-border);
+    padding: 20px; border-radius: 24px;
+    width: 100%; max-width: 380px;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+    position: relative;
   }
-  h1 { font-size: 18px; margin-bottom: 8px; }
-  .topbar { display: flex; justify-content: space-between; font-size: 13px; color: #aaa; margin-bottom: 10px; }
-  .timer { font-size: 36px; font-weight: bold; color: #e94560; margin: 5px 0; }
-  .period { font-size: 12px; color: #aaa; margin-bottom: 10px; }
-  .colors { display: flex; gap: 8px; justify-content: center; margin: 12px 0; }
-  .color-btn {
-    flex: 1; height: 55px; border: none; border-radius: 10px;
-    font-weight: bold; cursor: pointer; font-size: 13px; color: #fff;
-    transition: transform 0.1s, opacity 0.2s;
+
+  /* ===== CORNER BUTTONS ===== */
+  .corner-btns {
+    position: absolute; top: 12px; right: 12px;
+    display: flex; gap: 8px; z-index: 10;
   }
-  .color-btn:active { transform: scale(0.95); }
-  .color-btn:disabled { opacity: 0.4; cursor: not-allowed; }
-  .red { background: #e94560; }
-  .green { background: #2ecc71; }
-  .violet { background: #9b59b6; }
-  .selected { outline: 3px solid #fff; }
-  .bet-row { display: flex; align-items: center; gap: 8px; margin: 10px 0; }
-  .bet-row label { font-size: 13px; color: #ccc; }
-  .bet-row input {
-    flex: 1; padding: 8px; border-radius: 8px; border: 1px solid #333;
-    background: #0f3460; color: #fff; font-size: 14px;
-  }
-  .quick { display: flex; gap: 6px; margin-bottom: 10px; }
-  .quick button {
-    flex: 1; padding: 6px; font-size: 12px; border-radius: 8px;
-    border: 1px solid #333; background: #0f3460; color: #fff; cursor: pointer;
-  }
-  .balance { font-size: 15px; margin: 10px 0; color: #ffd369; font-weight: bold; }
-  .result { font-size: 14px; margin: 10px 0; font-weight: bold; min-height: 20px; }
-  .history-title { font-size: 13px; color: #aaa; margin-top: 15px; text-align: left; }
-  .history { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 5px; }
-  .h-item {
-    width: 28px; height: 28px; border-radius: 50%;
+  .icon-btn {
+    width: 36px; height: 36px; border-radius: 50%;
+    background: rgba(255,255,255,0.12);
+    border: 1px solid var(--card-border);
+    color: var(--text); cursor: pointer; font-size: 15px;
     display: flex; align-items: center; justify-content: center;
-    font-size: 10px; font-weight: bold; color: #fff;
+    transition: transform 0.2s, background 0.2s;
+    backdrop-filter: blur(8px);
   }
-  .h-red { background: #e94560; }
-  .h-green { background: #2ecc71; }
-  .h-violet { background: #9b59b6; }
+  .icon-btn:hover { transform: scale(1.1); background: rgba(255,255,255,0.25); }
+  .icon-btn:active { transform: scale(0.95); }
+
+  .header { text-align: center; margin-bottom: 14px; padding-right: 80px; }
+  .header h1 { font-size: 18px; letter-spacing: 1px; }
+  .header .sub { font-size: 11px; color: var(--muted); margin-top: 2px; }
+
+  .topbar {
+    display: flex; justify-content: space-between;
+    font-size: 12px; color: var(--muted);
+    background: rgba(255,255,255,0.06);
+    padding: 8px 12px; border-radius: 12px; margin-bottom: 12px;
+  }
+
+  /* ===== TIMER RING ===== */
+  .timer-wrap {
+    display: flex; justify-content: center; margin: 10px 0;
+    position: relative;
+  }
+  .timer-ring {
+    width: 110px; height: 110px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    position: relative;
+    background: conic-gradient(var(--red) 0deg, rgba(255,255,255,0.1) 0deg);
+    transition: background 0.3s;
+  }
+  .timer-inner {
+    width: 90px; height: 90px; border-radius: 50%;
+    background: rgba(20,20,40,0.85);
+    display: flex; align-items: center; justify-content: center;
+    flex-direction: column;
+  }
+  body.light .timer-inner { background: rgba(255,255,255,0.9); }
+  .timer-num { font-size: 32px; font-weight: bold; color: var(--text); line-height: 1; }
+  .timer-label { font-size: 10px; color: var(--muted); margin-top: 2px; }
+
+  .status { text-align: center; font-size: 12px; color: var(--muted); margin: 6px 0 12px; }
+
+  /* ===== COLOR BUTTONS ===== */
+  .colors { display: flex; gap: 10px; justify-content: center; margin: 12px 0; }
+  .color-btn {
+    flex: 1; height: 70px; border: none; border-radius: 16px;
+    font-weight: bold; cursor: pointer; font-size: 14px; color: #fff;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    transition: transform 0.15s, box-shadow 0.2s;
+    position: relative; overflow: hidden;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+  }
+  .color-btn::before {
+    content: ''; position: absolute; inset: 0;
+    background: linear-gradient(180deg, rgba(255,255,255,0.2), transparent);
+    pointer-events: none;
+  }
+  .color-btn:active { transform: scale(0.94); }
+  .color-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+  .color-btn small { font-size: 10px; opacity: 0.9; font-weight: normal; }
+  .red { background: linear-gradient(145deg, #ff6b81, #ff4757); }
+  .green { background: linear-gradient(145deg, #7bed9f, #2ed573); }
+  .violet { background: linear-gradient(145deg, #c48bff, #a55eea); }
+  .selected { outline: 3px solid #fff; outline-offset: 2px; box-shadow: 0 0 20px currentColor; }
+  .red.selected { color: #ff4757; }
+  .green.selected { color: #2ed573; }
+  .violet.selected { color: #a55eea; }
+
+  /* ===== BET SECTION ===== */
+  .bet-section {
+    background: rgba(255,255,255,0.06);
+    border-radius: 16px; padding: 12px; margin: 12px 0;
+  }
+  .bet-row { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; }
+  .bet-row label { font-size: 12px; color: var(--muted); white-space: nowrap; }
+  .bet-row input {
+    flex: 1; padding: 10px 12px; border-radius: 12px;
+    border: 1px solid var(--card-border);
+    background: rgba(0,0,0,0.2); color: var(--text);
+    font-size: 16px; font-weight: bold; text-align: center;
+  }
+  body.light .bet-row input { background: rgba(255,255,255,0.6); }
+  .quick { display: flex; gap: 6px; }
+  .quick button {
+    flex: 1; padding: 8px; font-size: 12px; border-radius: 10px;
+    border: 1px solid var(--card-border);
+    background: rgba(255,255,255,0.08); color: var(--text);
+    cursor: pointer; transition: background 0.2s, transform 0.1s;
+    font-weight: bold;
+  }
+  .quick button:hover { background: rgba(255,255,255,0.2); }
+  .quick button:active { transform: scale(0.92); }
+  .quick button.active { background: var(--gold); color: #1a1a2e; }
+
+  /* ===== BALANCE ===== */
+  .balance-card {
+    display: flex; align-items: center; justify-content: space-between;
+    background: linear-gradient(135deg, rgba(255,211,105,0.2), rgba(255,107,129,0.2));
+    border: 1px solid rgba(255,211,105,0.3);
+    border-radius: 14px; padding: 10px 14px; margin: 12px 0;
+  }
+  .balance-card .label { font-size: 11px; color: var(--muted); }
+  .balance-card .val { font-size: 20px; font-weight: bold; color: var(--gold); }
+  .balance-card .icon { font-size: 24px; }
+
+  .result { font-size: 13px; margin: 10px 0; font-weight: bold; min-height: 20px; text-align: center; }
+
+  /* ===== HISTORY ===== */
+  .history-title { font-size: 12px; color: var(--muted); margin-top: 12px; }
+  .history { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+  .h-item {
+    width: 30px; height: 30px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 11px; font-weight: bold; color: #fff;
+    animation: popIn 0.3s ease;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+  }
+  @keyframes popIn { from { transform: scale(0); } to { transform: scale(1); } }
+  .h-red { background: linear-gradient(145deg, #ff6b81, #ff4757); }
+  .h-green { background: linear-gradient(145deg, #7bed9f, #2ed573); }
+  .h-violet { background: linear-gradient(145deg, #c48bff, #a55eea); }
+
+  /* ===== RESET BUTTON ===== */
   .reset-btn {
-    margin-top: 15px; padding: 8px 16px; border-radius: 8px;
-    border: none; background: #e94560; color: #fff; cursor: pointer; font-size: 13px;
+    width: 100%; margin-top: 14px; padding: 12px;
+    border-radius: 14px; border: none;
+    background: linear-gradient(135deg, #ff4757, #c44569);
+    color: #fff; cursor: pointer; font-size: 13px; font-weight: bold;
+    transition: transform 0.1s, box-shadow 0.2s;
+    box-shadow: 0 4px 15px rgba(255,71,87,0.3);
   }
+  .reset-btn:hover { box-shadow: 0 6px 20px rgba(255,71,87,0.5); }
+  .reset-btn:active { transform: scale(0.97); }
+
+  /* ===== FLASH OVERLAY ===== */
+  .flash {
+    position: fixed; inset: 0; pointer-events: none;
+    opacity: 0; transition: opacity 0.3s; z-index: 999;
+  }
+  .flash.win { background: radial-gradient(circle, rgba(46,213,115,0.4), transparent 70%); opacity: 1; }
+  .flash.lose { background: radial-gradient(circle, rgba(255,71,87,0.4), transparent 70%); opacity: 1; }
+
+  /* ===== TOAST ===== */
+  .toast {
+    position: fixed; bottom: 30px; left: 50%; transform: translateX(-50%) translateY(20px);
+    background: rgba(20,20,40,0.95); color: #fff; padding: 10px 20px;
+    border-radius: 20px; font-size: 13px; opacity: 0; pointer-events: none;
+    transition: opacity 0.3s, transform 0.3s; z-index: 1000;
+    border: 1px solid rgba(255,255,255,0.15);
+  }
+  .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 </style>
 </head>
 <body>
-<div class="container">
-  <h1>🎨 Colour Prediction (Demo)</h1>
-  <div class="topbar">
-    <span>Round: <span id="roundNo">1</span></span>
-    <span>Period: #<span id="period">0001</span></span>
-  </div>
-  <div class="timer" id="timer">30</div>
-  <div class="period" id="status">Choose your colour</div>
+<div class="flash" id="flash"></div>
+<div class="toast" id="toast"></div>
 
+<div class="container">
+  <!-- CORNER BUTTONS -->
+  <div class="corner-btns">
+    <button class="icon-btn" onclick="toggleSound()" id="soundBtn" title="Sound">🔊</button>
+    <button class="icon-btn" onclick="toggleTheme()" id="themeBtn" title="Theme">🌙</button>
+  </div>
+
+  <div class="header">
+    <h1>🎨 Colour Prediction</h1>
+    <div class="sub">PRO DEMO</div>
+  </div>
+
+  <div class="topbar">
+    <span>Round: <b id="roundNo">1</b></span>
+    <span>Period: #<b id="period">0001</b></span>
+  </div>
+
+  <!-- TIMER RING -->
+  <div class="timer-wrap">
+    <div class="timer-ring" id="timerRing">
+      <div class="timer-inner">
+        <div class="timer-num" id="timer">30</div>
+        <div class="timer-label">seconds</div>
+      </div>
+    </div>
+  </div>
+  <div class="status" id="status">Choose your colour</div>
+
+  <!-- COLOR BUTTONS -->
   <div class="colors">
     <button class="color-btn red" onclick="pick('Red', this)">Red<br><small>1.9x</small></button>
     <button class="color-btn green" onclick="pick('Green', this)">Green<br><small>1.9x</small></button>
     <button class="color-btn violet" onclick="pick('Violet', this)">Violet<br><small>4.5x</small></button>
   </div>
 
-  <div class="bet-row">
-    <label>Bet:</label>
-    <input type="number" id="betInput" value="100" min="10" step="10">
-  </div>
-  <div class="quick">
-    <button onclick="setBet(10)">10</button>
-    <button onclick="setBet(50)">50</button>
-    <button onclick="setBet(100)">100</button>
-    <button onclick="setBet(500)">500</button>
+  <!-- BET SECTION -->
+  <div class="bet-section">
+    <div class="bet-row">
+      <label>BET</label>
+      <input type="number" id="betInput" value="100" min="10" step="10">
+    </div>
+    <div class="quick">
+      <button onclick="setBet(10, this)">10</button>
+      <button onclick="setBet(50, this)">50</button>
+      <button onclick="setBet(100, this)" class="active">100</button>
+      <button onclick="setBet(500, this)">500</button>
+    </div>
   </div>
 
-  <div class="balance">Balance: <span id="balance">1000</span> pts</div>
+  <!-- BALANCE -->
+  <div class="balance-card">
+    <div>
+      <div class="label">BALANCE</div>
+      <div class="val"><span id="balance">1000</span> pts</div>
+    </div>
+    <div class="icon">💎</div>
+  </div>
+
   <div class="result" id="result"></div>
 
+  <!-- HISTORY -->
   <div class="history-title">Last results:</div>
   <div class="history" id="history"></div>
 
-  <button class="reset-btn" onclick="resetGame()">🔄 Reset Game</button>
+  <button class="reset-btn" onclick="resetGame()">🔄 RESET GAME</button>
 </div>
 
 <script>
+  // ===== STATE =====
   let balance = 1000;
   let selected = null;
   let timeLeft = 30;
@@ -106,8 +288,10 @@
   let roundActive = true;
   let timerInterval = null;
   let history = [];
+  let soundOn = true;
 
   const timerEl = document.getElementById('timer');
+  const timerRing = document.getElementById('timerRing');
   const resultEl = document.getElementById('result');
   const balanceEl = document.getElementById('balance');
   const periodEl = document.getElementById('period');
@@ -115,18 +299,124 @@
   const roundEl = document.getElementById('roundNo');
   const historyEl = document.getElementById('history');
   const betInput = document.getElementById('betInput');
+  const themeBtn = document.getElementById('themeBtn');
+  const soundBtn = document.getElementById('soundBtn');
+  const flashEl = document.getElementById('flash');
+  const toastEl = document.getElementById('toast');
 
-  function setBet(val) { betInput.value = val; }
+  // ===== AUDIO =====
+  let audioCtx = null;
+  function getCtx() {
+    if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    return audioCtx;
+  }
+  function beep(freq, duration, type = 'sine', vol = 0.15) {
+    if (!soundOn) return;
+    try {
+      const ctx = getCtx();
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = type;
+      osc.frequency.value = freq;
+      gain.gain.setValueAtTime(vol, ctx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + duration);
+      osc.connect(gain); gain.connect(ctx.destination);
+      osc.start(); osc.stop(ctx.currentTime + duration);
+    } catch(e) {}
+  }
+  function soundClick() { beep(600, 0.08, 'square', 0.1); }
+  function soundTick()  { beep(400, 0.05, 'sine', 0.05); }
+  function soundWin()   { beep(523,0.1); setTimeout(()=>beep(659,0.1),100); setTimeout(()=>beep(784,0.25),200); }
+  function soundLose()  { beep(300,0.15,'sawtooth'); setTimeout(()=>beep(200,0.3,'sawtooth'),150); }
+  function soundBet()   { beep(880, 0.08, 'triangle', 0.12); }
+
+  // ===== TOAST =====
+  let toastTimer = null;
+  function showToast(msg) {
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2000);
+  }
+
+  // ===== FLASH =====
+  function flash(type) {
+    flashEl.className = 'flash ' + type;
+    setTimeout(() => flashEl.className = 'flash', 400);
+  }
+
+  // ===== THEME & SOUND TOGGLE =====
+  function toggleTheme() {
+    document.body.classList.toggle('light');
+    const light = document.body.classList.contains('light');
+    themeBtn.textContent = light ? '☀️' : '🌙';
+    localStorage.setItem('cp_theme', light ? 'light' : 'dark');
+    soundClick();
+    showToast(light ? '☀️ Light mode' : '🌙 Dark mode');
+  }
+  function loadTheme() {
+    const t = localStorage.getItem('cp_theme');
+    if (t === 'light') {
+      document.body.classList.add('light');
+      themeBtn.textContent = '☀️';
+    }
+  }
+  function toggleSound() {
+    soundOn = !soundOn;
+    soundBtn.textContent = soundOn ? '🔊' : '🔇';
+    localStorage.setItem('cp_sound', soundOn ? '1' : '0');
+    if (soundOn) soundClick();
+    showToast(soundOn ? '🔊 Sound ON' : '🔇 Sound OFF');
+  }
+  function loadSound() {
+    const s = localStorage.getItem('cp_sound');
+    if (s === '0') { soundOn = false; soundBtn.textContent = '🔇'; }
+  }
+
+  // ===== SAVE / LOAD =====
+  function saveState() {
+    localStorage.setItem('cp_state', JSON.stringify({
+      balance, periodNo, roundNo, history
+    }));
+  }
+  function loadState() {
+    const raw = localStorage.getItem('cp_state');
+    if (!raw) return;
+    try {
+      const s = JSON.parse(raw);
+      balance = s.balance ?? 1000;
+      periodNo = s.periodNo ?? 1;
+      roundNo = s.roundNo ?? 1;
+      history = s.history ?? [];
+      if (balance < 10) balance = 1000;
+    } catch(e) {}
+  }
+
+  // ===== GAME =====
+  function setBet(val, btn) {
+    betInput.value = val;
+    document.querySelectorAll('.quick button').forEach(b => b.classList.remove('active'));
+    if (btn) btn.classList.add('active');
+    soundClick();
+  }
 
   function pick(color, btn) {
     if (!roundActive) return;
     const bet = parseInt(betInput.value) || 0;
-    if (bet < 10) { resultEl.textContent = "❌ Minimum bet 10 pts"; return; }
-    if (bet > balance) { resultEl.textContent = "❌ Balance kam hai!"; return; }
+    if (bet < 10) { resultEl.textContent = "❌ Minimum bet 10 pts"; soundLose(); return; }
+    if (bet > balance) { resultEl.textContent = "❌ Balance kam hai!"; soundLose(); return; }
     selected = color;
     document.querySelectorAll('.color-btn').forEach(b => b.classList.remove('selected'));
     btn.classList.add('selected');
-    resultEl.textContent = "✅ " + color + " pe " + bet + " pts laga diye. Wait...";
+    resultEl.textContent = "✅ " + color + " pe " + bet + " pts laga diye";
+    soundBet();
+  }
+
+  function updateTimerRing() {
+    const pct = timeLeft / 30;
+    const deg = pct * 360;
+    const color = timeLeft <= 5 ? '#ff4757' : '#ffd369';
+    timerRing.style.background = `conic-gradient(${color} ${deg}deg, rgba(255,255,255,0.1) ${deg}deg)`;
   }
 
   function startRound() {
@@ -141,11 +431,15 @@
       b.classList.remove('selected');
       b.disabled = false;
     });
+    timerEl.textContent = timeLeft;
+    updateTimerRing();
 
     clearInterval(timerInterval);
     timerInterval = setInterval(() => {
       timeLeft--;
       timerEl.textContent = timeLeft;
+      updateTimerRing();
+      if (timeLeft <= 5 && timeLeft > 0) soundTick();
       if (timeLeft <= 0) {
         clearInterval(timerInterval);
         declareResult();
@@ -161,33 +455,41 @@
     const result = colors[Math.floor(Math.random() * colors.length)];
     const bet = parseInt(betInput.value) || 0;
 
-    // History update
     history.unshift(result);
-    if (history.length > 10) history.pop();
+    if (history.length > 12) history.pop();
     renderHistory();
 
     if (!selected) {
       statusEl.textContent = "Result: " + result;
       resultEl.textContent = "Aapne kuch nahi choose kiya.";
+      showToast("Result: " + result);
     } else if (selected === result) {
       const mult = result === 'Violet' ? 4.5 : 1.9;
       const win = Math.floor(bet * mult);
       balance += win;
       statusEl.textContent = "Result: " + result;
-      resultEl.textContent = "🎉 Jeete! +" + win + " pts (" + mult + "x)";
+      resultEl.textContent = "🎉 Jeete! +" + win + " pts";
+      soundWin();
+      flash('win');
+      showToast("🎉 +" + win + " pts jeete!");
     } else {
       balance -= bet;
       statusEl.textContent = "Result: " + result;
       resultEl.textContent = "😢 Haare. -" + bet + " pts";
+      soundLose();
+      flash('lose');
+      showToast("😢 -" + bet + " pts");
     }
 
     balanceEl.textContent = balance;
     periodNo++;
     roundNo++;
+    saveState();
 
     setTimeout(() => {
       if (balance < 10) {
-        resultEl.textContent = "💀 Game Over! Balance khatam. Reset karo.";
+        resultEl.textContent = "💀 Game Over! Reset karo.";
+        showToast("💀 Game Over!");
         return;
       }
       startRound();
@@ -213,9 +515,18 @@
     balanceEl.textContent = balance;
     renderHistory();
     resultEl.textContent = "";
+    saveState();
+    soundClick();
+    showToast("🔄 Game reset!");
     startRound();
   }
 
+  // ===== INIT =====
+  loadTheme();
+  loadSound();
+  loadState();
+  balanceEl.textContent = balance;
+  renderHistory();
   startRound();
 </script>
 </body>
