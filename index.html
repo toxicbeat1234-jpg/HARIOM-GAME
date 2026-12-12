@@ -1,73 +1,222 @@
 <!DOCTYPE html>
-<html><head><meta name="viewport" content="width=device-width, initial-scale=1">
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Colour Prediction Game (Demo)</title>
 <style>
-*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',Arial}
-body{background:linear-gradient(180deg,#1a0033,#000);color:#fff;padding-bottom:80px}
-.top{background:linear-gradient(90deg,#FFD700,#FF8C00);color:#000;padding:15px;border-radius:0 0 20px 20px;text-align:center}
-.card{background:#1e1e2e;margin:12px;border-radius:18px;padding:15px;border:1px solid #333}
-.money{font-size:32px;color:#FFD700;font-weight:900;text-align:center}
-.coin{font-size:120px;filter:drop-shadow(0 0 20px gold);cursor:pointer;display:inline-block}
-.coin:active{transform:scale(0.9)}
-button{padding:12px;border:none;border-radius:12px;font-weight:900;cursor:pointer}
-.btn-gold{background:linear-gradient(90deg,#FFD700,#FF8C00);color:#000;width:100%;margin:5px 0}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:0 12px}
-.item{background:#25253a;border-radius:15px;padding:12px;text-align:center;border:1px solid #444}
-.item button{background:#00ff88;width:100%;margin-top:8px}
-.player{ display:flex;justify-content:space-between;background:#25253a;padding:10px;border-radius:12px;margin:5px 0;border:1px solid #444}
-.player.active{border:2px solid #FFD700}
-input{width:100%;padding:12px;border-radius:12px;border:none;margin:5px 0}
-.nav{position:fixed;bottom:0;left:0;right:0;background:#111;display:flex;justify-content:space-around;padding:12px;border-top:1px solid #333}
-</style></head>
+  * { margin: 0; padding: 0; box-sizing: border-box; font-family: Arial, sans-serif; }
+  body {
+    background: #1a1a2e; color: #fff;
+    display: flex; justify-content: center; align-items: flex-start;
+    min-height: 100vh; padding: 20px;
+  }
+  .container {
+    background: #16213e; padding: 20px; border-radius: 16px;
+    width: 100%; max-width: 360px; text-align: center;
+    box-shadow: 0 0 20px rgba(0,0,0,0.5);
+  }
+  h1 { font-size: 18px; margin-bottom: 8px; }
+  .topbar { display: flex; justify-content: space-between; font-size: 13px; color: #aaa; margin-bottom: 10px; }
+  .timer { font-size: 36px; font-weight: bold; color: #e94560; margin: 5px 0; }
+  .period { font-size: 12px; color: #aaa; margin-bottom: 10px; }
+  .colors { display: flex; gap: 8px; justify-content: center; margin: 12px 0; }
+  .color-btn {
+    flex: 1; height: 55px; border: none; border-radius: 10px;
+    font-weight: bold; cursor: pointer; font-size: 13px; color: #fff;
+    transition: transform 0.1s, opacity 0.2s;
+  }
+  .color-btn:active { transform: scale(0.95); }
+  .color-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+  .red { background: #e94560; }
+  .green { background: #2ecc71; }
+  .violet { background: #9b59b6; }
+  .selected { outline: 3px solid #fff; }
+  .bet-row { display: flex; align-items: center; gap: 8px; margin: 10px 0; }
+  .bet-row label { font-size: 13px; color: #ccc; }
+  .bet-row input {
+    flex: 1; padding: 8px; border-radius: 8px; border: 1px solid #333;
+    background: #0f3460; color: #fff; font-size: 14px;
+  }
+  .quick { display: flex; gap: 6px; margin-bottom: 10px; }
+  .quick button {
+    flex: 1; padding: 6px; font-size: 12px; border-radius: 8px;
+    border: 1px solid #333; background: #0f3460; color: #fff; cursor: pointer;
+  }
+  .balance { font-size: 15px; margin: 10px 0; color: #ffd369; font-weight: bold; }
+  .result { font-size: 14px; margin: 10px 0; font-weight: bold; min-height: 20px; }
+  .history-title { font-size: 13px; color: #aaa; margin-top: 15px; text-align: left; }
+  .history { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 5px; }
+  .h-item {
+    width: 28px; height: 28px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 10px; font-weight: bold; color: #fff;
+  }
+  .h-red { background: #e94560; }
+  .h-green { background: #2ecc71; }
+  .h-violet { background: #9b59b6; }
+  .reset-btn {
+    margin-top: 15px; padding: 8px 16px; border-radius: 8px;
+    border: none; background: #e94560; color: #fff; cursor: pointer; font-size: 13px;
+  }
+</style>
+</head>
 <body>
-<div class="top"><h1>👑 RAJPOOT TYCOON - MULTI 👑</h1><p id="curPlayer">Player: HARIOM RAJPOOT</p></div>
+<div class="container">
+  <h1>🎨 Colour Prediction (Demo)</h1>
+  <div class="topbar">
+    <span>Round: <span id="roundNo">1</span></span>
+    <span>Period: #<span id="period">0001</span></span>
+  </div>
+  <div class="timer" id="timer">30</div>
+  <div class="period" id="status">Choose your colour</div>
 
-<div class="card"><b>👥 PLAYER SELECT KARO</b><div id="players"></div>
-<input id="newName" placeholder="Naya player ka naam likho - jaise Govind">
-<button class="btn-gold" style="background:#00ff88" onclick="addPlayer()">+ NAYA PLAYER JODO</button>
-<input id="refCode" placeholder="Dost ka Refer Code daalo (TEAM INCOME ke liye)">
-<button class="btn-gold" onclick="joinTeam()">🤝 TEAM ME JUDO - 10% EXTRA</button>
-<p style="font-size:12px;color:#aaa;text-align:center">Tera Refer Code: <b style="color:#FFD700" id="myCode">RAJPOOT007</b></p></div>
+  <div class="colors">
+    <button class="color-btn red" onclick="pick('Red', this)">Red<br><small>1.9x</small></button>
+    <button class="color-btn green" onclick="pick('Green', this)">Green<br><small>1.9x</small></button>
+    <button class="color-btn violet" onclick="pick('Violet', this)">Violet<br><small>4.5x</small></button>
+  </div>
 
-<div class="card"><div style="text-align:center;color:#aaa;font-size:12px">TOTAL INCOME</div><div class="money">₹ <span id="money">0</span></div>
-<div style="display:flex;justify-content:space-between;font-size:13px"><span>Per Tap: ₹<span id="perTap">10</span></span><span>Rank: <b id="rank" style="color:#FFD700">GAREEB</b></span><span>VIP: <b id="vip">0</b></span></div></div>
+  <div class="bet-row">
+    <label>Bet:</label>
+    <input type="number" id="betInput" value="100" min="10" step="10">
+  </div>
+  <div class="quick">
+    <button onclick="setBet(10)">10</button>
+    <button onclick="setBet(50)">50</button>
+    <button onclick="setBet(100)">100</button>
+    <button onclick="setBet(500)">500</button>
+  </div>
 
-<div style="text-align:center"><div class="coin" onclick="tap()">🪙</div><p style="color:#FFD700;font-weight:bold">TAP KARO - Paisa Kamao</p></div>
+  <div class="balance">Balance: <span id="balance">1000</span> pts</div>
+  <div class="result" id="result"></div>
 
-<div style="padding:0 12px"><button class="btn-gold" onclick="daily()">🎁 DAILY BONUS ₹5,000</button>
-<button class="btn-gold" style="background:linear-gradient(90deg,#00ff88,#00ccff)" onclick="spin()">🎡 SPIN - FREE</button></div>
+  <div class="history-title">Last results:</div>
+  <div class="history" id="history"></div>
 
-<div class="card"><b>🏆 LEADERBOARD - SABSE AMEER KAUN?</b><div id="board"></div></div>
-
-<div class="card"><b>🏪 BUSINESS</b></div>
-<div class="grid">
-<div class="item">🏍️<br><b>Bike</b><br>₹10,000<br><button onclick="buy(10000,50,0)">KHARIDO</button></div>
-<div class="item">🏪<br><b>Dukaan</b><br>₹50,000<br><button onclick="buy(50000,0,100)">KHARIDO</button></div>
-<div class="item">📱<br><b>Mobile Shop</b><br>₹1,50,000<br><button onclick="buy(150000,0,400)">KHARIDO</button></div>
-<div class="item">🌾<br><b>Zameen</b><br>₹3,00,000<br><button onclick="buy(300000,0,1000)">KHARIDO</button></div>
+  <button class="reset-btn" onclick="resetGame()">🔄 Reset Game</button>
 </div>
-<div class="card" id="msg" style="text-align:center;color:#00ff88">Welcome! Apna player select karo 💰</div>
-<div class="nav"><span>🏠<br>Home</span><span>👥<br>Players</span><span>🏆<br>Rank</span><span>👤<br>Profile</span></div>
 
 <script>
-let users=JSON.parse(localStorage.getItem('rt_users')||'[{"name":"HARIOM RAJPOOT","money":0,"perTap":10,"perSec":0,"vip":0}]');
-let cur=0;
-let money=0,perTap=10,perSec=0,vip=0;
-function save(){users[cur].money=money;users[cur].perTap=perTap;users[cur].perSec=perSec;users[cur].vip=vip;localStorage.setItem('rt_users',JSON.stringify(users));render();}
-function load(){let u=users[cur];money=u.money;perTap=u.perTap;perSec=u.perSec;vip=u.vip;update();render();}
-function render(){
-let h="";users.forEach((u,i)=>{h+=`<div class="player ${i==cur?'active':''}" onclick="switchP(${i})"><span>${i==0?'👑 ':''}${u.name}</span><b>₹${u.money.toLocaleString('en-IN')}</b></div>`});document.getElementById('players').innerHTML=h;
-let s=[...users].sort((a,b)=>b.money-a.money);let b="";s.forEach((u,i)=>{b+=`<div class="player"><span>${i==0?'🥇':i==1?'🥈':i==2?'🥉':'👤'} ${u.name}</span><b>₹${u.money.toLocaleString('en-IN')}</b></div>`});document.getElementById('board').innerHTML=b;
-document.getElementById('curPlayer').innerText="Player: "+users[cur].name;
-document.getElementById('myCode').innerText=users[cur].name.replace(/\s/g,'').toUpperCase().slice(0,6)+"007";
-}
-function switchP(i){save();cur=i;load();}
-function addPlayer(){let n=document.getElementById('newName').value.trim();if(!n)return alert("Naam to likh bhai!");users.push({name:n.toUpperCase(),money:0,perTap:10,perSec:0,vip:0});save();load();document.getElementById('msg').innerText=n+" jud gaya! Ab wo bhi khelega 🎉";}
-function joinTeam(){let c=document.getElementById('refCode').value;if(!c)return alert("Code daal bhai!");money+=1000;document.getElementById('msg').innerText="Team me jud gaye! Team Bonus ₹1000 mila 🤝";update();save();}
-function tap(){money+=perTap;update();save();}
-function update(){document.getElementById('money').innerText=money.toLocaleString('en-IN');document.getElementById('perTap').innerText=perTap;let r="GAREEB";if(money>10000)r="LAKHPATI";if(money>100000)r="CROREPATI";if(money>1000000)r="ARABPATI 👑";document.getElementById('rank').innerText=r;document.getElementById('vip').innerText=vip;}
-function buy(p,pt,ps){if(money>=p){money-=p;perTap+=pt;perSec+=ps;document.getElementById('msg').innerText="Kharid liya! 🎉";}else alert("Paisa kam hai!");update();save();}
-function daily(){money+=5000;document.getElementById('msg').innerText="Daily Bonus ₹5,000 mila 🎁";update();save();}
-function spin(){let w=Math.floor(Math.random()*10000)+500;money+=w;document.getElementById('msg').innerText="Spin me ₹"+w.toLocaleString('en-IN')+" jeete 🎉";update();save();}
-setInterval(()=>{if(perSec>0){money+=perSec;update();save();}},1000);
-load();
-</script></body></html>
+  let balance = 1000;
+  let selected = null;
+  let timeLeft = 30;
+  let periodNo = 1;
+  let roundNo = 1;
+  let roundActive = true;
+  let timerInterval = null;
+  let history = [];
+
+  const timerEl = document.getElementById('timer');
+  const resultEl = document.getElementById('result');
+  const balanceEl = document.getElementById('balance');
+  const periodEl = document.getElementById('period');
+  const statusEl = document.getElementById('status');
+  const roundEl = document.getElementById('roundNo');
+  const historyEl = document.getElementById('history');
+  const betInput = document.getElementById('betInput');
+
+  function setBet(val) { betInput.value = val; }
+
+  function pick(color, btn) {
+    if (!roundActive) return;
+    const bet = parseInt(betInput.value) || 0;
+    if (bet < 10) { resultEl.textContent = "❌ Minimum bet 10 pts"; return; }
+    if (bet > balance) { resultEl.textContent = "❌ Balance kam hai!"; return; }
+    selected = color;
+    document.querySelectorAll('.color-btn').forEach(b => b.classList.remove('selected'));
+    btn.classList.add('selected');
+    resultEl.textContent = "✅ " + color + " pe " + bet + " pts laga diye. Wait...";
+  }
+
+  function startRound() {
+    roundActive = true;
+    selected = null;
+    timeLeft = 30;
+    resultEl.textContent = "";
+    statusEl.textContent = "Choose your colour";
+    periodEl.textContent = String(periodNo).padStart(4, '0');
+    roundEl.textContent = roundNo;
+    document.querySelectorAll('.color-btn').forEach(b => {
+      b.classList.remove('selected');
+      b.disabled = false;
+    });
+
+    clearInterval(timerInterval);
+    timerInterval = setInterval(() => {
+      timeLeft--;
+      timerEl.textContent = timeLeft;
+      if (timeLeft <= 0) {
+        clearInterval(timerInterval);
+        declareResult();
+      }
+    }, 1000);
+  }
+
+  function declareResult() {
+    roundActive = false;
+    document.querySelectorAll('.color-btn').forEach(b => b.disabled = true);
+
+    const colors = ['Red', 'Green', 'Violet'];
+    const result = colors[Math.floor(Math.random() * colors.length)];
+    const bet = parseInt(betInput.value) || 0;
+
+    // History update
+    history.unshift(result);
+    if (history.length > 10) history.pop();
+    renderHistory();
+
+    if (!selected) {
+      statusEl.textContent = "Result: " + result;
+      resultEl.textContent = "Aapne kuch nahi choose kiya.";
+    } else if (selected === result) {
+      const mult = result === 'Violet' ? 4.5 : 1.9;
+      const win = Math.floor(bet * mult);
+      balance += win;
+      statusEl.textContent = "Result: " + result;
+      resultEl.textContent = "🎉 Jeete! +" + win + " pts (" + mult + "x)";
+    } else {
+      balance -= bet;
+      statusEl.textContent = "Result: " + result;
+      resultEl.textContent = "😢 Haare. -" + bet + " pts";
+    }
+
+    balanceEl.textContent = balance;
+    periodNo++;
+    roundNo++;
+
+    setTimeout(() => {
+      if (balance < 10) {
+        resultEl.textContent = "💀 Game Over! Balance khatam. Reset karo.";
+        return;
+      }
+      startRound();
+    }, 3000);
+  }
+
+  function renderHistory() {
+    historyEl.innerHTML = '';
+    history.forEach(c => {
+      const d = document.createElement('div');
+      d.className = 'h-item h-' + c.toLowerCase();
+      d.textContent = c[0];
+      historyEl.appendChild(d);
+    });
+  }
+
+  function resetGame() {
+    clearInterval(timerInterval);
+    balance = 1000;
+    periodNo = 1;
+    roundNo = 1;
+    history = [];
+    balanceEl.textContent = balance;
+    renderHistory();
+    resultEl.textContent = "";
+    startRound();
+  }
+
+  startRound();
+</script>
+</body>
+</html>
